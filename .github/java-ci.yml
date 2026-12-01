@@ -1,0 +1,26 @@
+name: Java Tests
+
+on:
+  push:
+    branches: [java]
+  pull_request:
+    branches: [java]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '26'
+          cache: maven
+
+      - name: Run JUnit tests
+        working-directory: java
+        run: mvn test
