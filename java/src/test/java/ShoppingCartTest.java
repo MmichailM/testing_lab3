@@ -163,4 +163,76 @@ public class ShoppingCartTest {
 
         assertEquals(expected, shoppingCart.calculatePrice(), 0.01f);
     }
+
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "STUDENT",
+            "SALE15",
+            "SECRETCODE14531861",
+            "student"
+    })
+    void testApplyCorrectPromo(String promo) {
+        ShoppingCart shoppingCart = new ShoppingCart();
+        shoppingCart.applyPromoCode(promo);
+
+        assertEquals(promo.toUpperCase(), shoppingCart.getPromoCode());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "daddasda",
+            "dasdas"
+    })
+    void testApplyIncorrectPromo(String promo) {
+        ShoppingCart shoppingCart = new ShoppingCart();
+
+        assertThrows(IllegalArgumentException.class,
+                () -> shoppingCart.applyPromoCode(promo));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "STUDENT",
+            "SALE15",
+            "SECRETCODE14531861",
+            "student"
+    })
+    void testRemovePromo(String promo) {
+        ShoppingCart shoppingCart = new ShoppingCart();
+        shoppingCart.applyPromoCode(promo);
+        shoppingCart.removePromoCode();
+
+        assertNull(shoppingCart.getPromoCode());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "STUDENT",
+            "SALE15",
+            "SECRETCODE14531861"
+    })
+    void testPromoApplied(String promo) {
+        ShoppingCart shoppingCart = new ShoppingCart();
+
+        Product product = new Product("id", "name", 1000, 10);
+        shoppingCart.add(product, 2);
+
+        float priceWithoutPromo = shoppingCart.calculatePrice();
+        shoppingCart.applyPromoCode(promo);
+
+        assertEquals(
+                priceWithoutPromo * (100 - getDiscount(promo)) / 100.0f,
+                shoppingCart.calculatePrice(),
+                0.01f
+        );
+    }
+
+    private int getDiscount(String promo) {
+        return switch (promo) {
+            case "STUDENT" -> 5;
+            case "SALE15" -> 15;
+            case "SECRETCODE14531861" -> 27;
+            default -> throw new IllegalArgumentException();
+        };
+    }
 }
