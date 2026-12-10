@@ -2,9 +2,9 @@ name: Java Tests
 
 on:
   push:
-    branches: [java, java-promocodes]
+    branches: [main, java, java-promocodes]
   pull_request:
-    branches: [java, java-promocodes]
+    branches: [main, java, java-promocodes]
 
 jobs:
   test:
