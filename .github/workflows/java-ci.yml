@@ -2,9 +2,9 @@ name: Java Tests
 
 on:
   push:
-    branches: [java]
+    branches: [java, java-promocodes]
   pull_request:
-    branches: [java]
+    branches: [java, java-promocodes]
 
 jobs:
   test:
@@ -20,6 +20,7 @@ jobs:
           distribution: temurin
           java-version: '26'
           cache: maven
+          cache-dependency-path: java/pom.xml
 
       - name: Run JUnit tests
         working-directory: java
